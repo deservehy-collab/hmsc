@@ -1,0 +1,27 @@
+### Maven ###
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+### VS Code / Eclipse ###
+.vscode/
+.settings/
+.classpath
+.project
+.factorypath
+.springBeans
+
+### 本地配置与运行产物（含数据库密码，不入库） ###
+application-local*.yaml
+logs/
+*.log
+
+### 系统文件 ###
+.DS_Store
+Thumbs.db

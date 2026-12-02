@@ -1,0 +1,30 @@
+server:
+  port: 8082
+  tomcat:
+    threads:
+      max: 50 # 允许的最大线程数，前50个请求分配线程处理
+    accept-count: 50 # 最大排队等待数量，超过50个请求后面50个进入队列等待
+    max-connections: 100 # 允许的最大连接，超过100个并发请求拒绝或阻塞等待
+feign:
+  okhttp:
+    enabled: true # 开启OKHttp
+  sentinel:
+    enabled: true # 开启feign对sentinel的支持
+  client:
+    config:
+      default:
+        loggerLevel: BASIC
+spring:
+  cloud:
+    sentinel:
+      transport:
+        dashboard: localhost:8090 #sentinel地址
+        port: 8720 #避免与Sentinel控制台自带的8719端口冲突
+      http-method-specify: true #开启簇点资源的请求方式前缀
+hm:
+  swagger:
+    package: com.hmall.controller
+    title: 购物车服务接口文档
+    description: "购物车服务接口文档"
+  db:
+    database: hm-cart
